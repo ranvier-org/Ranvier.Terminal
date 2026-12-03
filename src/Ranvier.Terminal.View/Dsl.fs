@@ -107,7 +107,11 @@ module Dsl =
         member _.Delay(body: unit -> Node list) = body ()
 
         member _.For(values: seq<'a>, body: 'a -> Node list) =
-            values |> Seq.collect body |> Seq.toList
+            let mutable rev = []
+            for value in values do
+                for child in body value do
+                    rev <- child :: rev
+            List.rev rev
 
         member _.Run(children: Node list) =
             Node.create declarations (List.toArray children)

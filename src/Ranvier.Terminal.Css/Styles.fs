@@ -198,7 +198,11 @@ type StylesBuilder() =
     member _.Delay(body: unit -> Declaration list) = body ()
 
     member _.For(values: seq<'a>, body: 'a -> Declaration list) =
-        values |> Seq.collect body |> Seq.toList
+        let mutable rev = []
+        for value in values do
+            for decl in body value do
+                rev <- decl :: rev
+        List.rev rev
 
     member _.Run(values: Declaration list) = values
 

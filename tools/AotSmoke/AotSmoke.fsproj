@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OtherFlags>$(OtherFlags) --reflectionfree</OtherFlags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Ranvier.Terminal/Ranvier.Terminal.fsproj" />
+    <ProjectReference Include="../../src/Ranvier.Terminal.Components/Ranvier.Terminal.Components.fsproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Ranvier.Terminal.Core" />
+    <TrimmerRootAssembly Include="Ranvier.Terminal.Css" />
+    <TrimmerRootAssembly Include="Ranvier.Terminal.View" />
+    <TrimmerRootAssembly Include="Ranvier.Terminal.Components" />
+    <TrimmerRootAssembly Include="Ranvier.Terminal" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+</Project>

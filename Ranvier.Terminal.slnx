@@ -16,4 +16,5 @@
   <Project Path="tools/MonitorProbe/MonitorProbe.fsproj" />
   <Project Path="tools/WidgetBench/WidgetBench.fsproj" />
   <Project Path="tools/PreparedBench/PreparedBench.fsproj" />
+  <Project Path="tools/AotSmoke/AotSmoke.fsproj" />
 </Solution>

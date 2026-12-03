@@ -257,7 +257,10 @@ module internal PosixPty =
                 let mutable deniedPid = 0
                 let signalException error =
                     if deniedPid = 0 then Win32Exception(error: int)
-                    else Win32Exception(error, sprintf "Cannot terminate process %d in PTY group %d." deniedPid childId)
+                    else
+                        let deniedText = deniedPid.ToString(Globalization.CultureInfo.InvariantCulture)
+                        let groupText = childId.ToString(Globalization.CultureInfo.InvariantCulture)
+                        Win32Exception(error, "Cannot terminate process " + deniedText + " in PTY group " + groupText + ".")
                 let signalGroup () =
                     if mac then
                         deniedPid <- 0

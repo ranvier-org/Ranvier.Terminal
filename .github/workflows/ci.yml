@@ -54,6 +54,15 @@ jobs:
         run: |
           dotnet examples/Showcase/bin/Release/net10.0/Showcase.dll --verify
           dotnet examples/Utilities/bin/Release/net10.0/Utilities.dll --verify
+      - name: NativeAOT reflection-free publish and execution gate
+        if: runner.os == 'Windows' || matrix.os == 'macos-15-intel'
+        working-directory: Ranvier.Terminal
+        shell: pwsh
+        run: |
+          dotnet publish tools/AotSmoke/AotSmoke.fsproj -c Release -p:PublishAot=true -p:NuGetAudit=false -o artifacts/aot-smoke
+          $exe = if ($IsWindows) { 'artifacts/aot-smoke/AotSmoke.exe' } else { 'artifacts/aot-smoke/AotSmoke' }
+          & $exe
+          if ($LASTEXITCODE -ne 0) { throw "AotSmoke exited with $LASTEXITCODE" }
       - name: Build and verify traced cohort
         env:
           DOTNET_TieredCompilation: '0'

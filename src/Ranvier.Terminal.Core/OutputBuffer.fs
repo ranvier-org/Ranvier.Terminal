@@ -429,9 +429,15 @@ module OutputBuffer =
             | 'h' | 'l' -> for value in values do setMode privateMode (final='h') value buffer
             | 'n' ->
                 if first=5 && not privateMode then reply "\u001b[0n" buffer
-                elif first=6 then reply (sprintf "\u001b[%s%d;%dR" (if privateMode then "?" else "") (state.Y-top+1) (state.X+1)) buffer
+                elif first=6 then
+                    let rowText = (state.Y - top + 1).ToString(Globalization.CultureInfo.InvariantCulture)
+                    let colText = (state.X + 1).ToString(Globalization.CultureInfo.InvariantCulture)
+                    reply ("\u001b[" + (if privateMode then "?" else "") + rowText + ";" + colText + "R") buffer
             | 'c' -> reply (if secondary then "\u001b[>0;0;0c" else "\u001b[?1;0c") buffer
-            | 't' when first=18 -> reply (sprintf "\u001b[8;%d;%dt" state.Frame.Height state.Frame.Width) buffer
+            | 't' when first=18 ->
+                let hText = state.Frame.Height.ToString(Globalization.CultureInfo.InvariantCulture)
+                let wText = state.Frame.Width.ToString(Globalization.CultureInfo.InvariantCulture)
+                reply ("\u001b[8;" + hText + ";" + wText + "t") buffer
             | _ -> ()
 
     let private endOsc buffer =
