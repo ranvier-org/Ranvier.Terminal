@@ -1,0 +1,20 @@
+open System.Reflection
+open Ranvier.Terminal
+open Ranvier.Terminal.Components
+let expectedTraced = __TRACE__
+let hasTraced (asm: Assembly) =
+    asm.GetCustomAttributes<AssemblyMetadataAttribute>()
+    |> Seq.exists (fun a -> a.Key = "RanvierTrace" && a.Value = "true")
+for asm in [ typeof<Frame>.Assembly; typeof<Ranvier.Terminal.Css.Style>.Assembly; typeof<Ranvier.Terminal.View.Node>.Assembly; typeof<Spinner.Style>.Assembly; typeof<TerminalOptions>.Assembly; typeof<Ranvier.Graph>.Assembly; typeof<Ranvier.Keyboard.KeyChord>.Assembly ] do
+    if hasTraced asm <> expectedTraced then
+        failwithf "Unexpected RanvierTrace metadata on %s (expected %b)" (asm.GetName().Name) expectedTraced
+let frame = Frame.create 8 2
+if frame.Width <> 8 || (Spinner.frames Spinner.Line).Length = 0 then failwith "Package consumer failed"
+if System.OperatingSystem.IsMacOS() && System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture = System.Runtime.InteropServices.Architecture.X64 then
+    let options = { Subprocess.command "/bin/sh" ["-c"; "printf NATIVE_PTY >/dev/tty"] with Mode = PosixPseudoTerminal(80,24) }
+    let session = Subprocess.start options System.Threading.CancellationToken.None
+    try
+        if not (session.Exit.Wait(10000)) || session.Exit.Result <> 0 then failwith "Packaged Darwin PTY failed"
+        let bytes = session.Drain 4096 |> Array.collect (fun chunk -> chunk.Bytes)
+        if not ((System.Text.Encoding.UTF8.GetString bytes).Contains "NATIVE_PTY") then failwith "Missing packaged PTY output"
+    finally session.Close().GetAwaiter().GetResult()

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Repository.Build</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OtherFlags>$(OtherFlags) --reflectionfree</OtherFlags>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Packages.fs" />
+    <Compile Include="Probes.fs" />
+    <Compile Include="NativeChecks.fs" />
+    <Compile Include="Performance.fs" />
+    <Compile Include="Program.fs" />
+    <PackageReference Include="Ranvier.Build" Version="0.2.2" />
+    <PackageReference Include="Ranvier.Build.Recipes" Version="0.2.2" />
+    <PackageReference Include="Ranvier.Build.Tui" Version="0.2.2" />
+  </ItemGroup>
+</Project>

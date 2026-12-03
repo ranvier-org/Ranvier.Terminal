@@ -1,0 +1,1 @@
+<configuration><packageSources><clear/><add key='release' value='__FEED__'/><add key='nuget' value='https://api.nuget.org/v3/index.json'/></packageSources><packageSourceMapping><packageSource key='release'><package pattern='Ranvier.Terminal*'/></packageSource><packageSource key='nuget'><package pattern='*'/></packageSource></packageSourceMapping></configuration>

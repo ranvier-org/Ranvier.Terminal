@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Build/Build.fsproj" />
   <Project Path="src/Ranvier.Terminal.Core/Ranvier.Terminal.Core.fsproj" />
   <Project Path="src/Ranvier.Terminal.Css/Ranvier.Terminal.Css.fsproj" />
   <Project Path="src/Ranvier.Terminal.View/Ranvier.Terminal.View.fsproj" />
