@@ -839,12 +839,53 @@ test "traced and untraced cohort metadata align" (fun () ->
         [ typeof<Frame>.Assembly
           typeof<Ranvier.Terminal.Css.Style>.Assembly
           typeof<Ranvier.Terminal.View.Node>.Assembly
+          typeof<Ranvier.Terminal.Components.Spinner.Style>.Assembly
           typeof<TerminalOptions>.Assembly ]
     for asm in terminalAssemblies do
         check (hasMeta "RanvierLibrary" asm) ($"{asm.GetName().Name} carries RanvierLibrary metadata")
         equal expectedTraced (hasMeta "RanvierTrace" asm) ($"{asm.GetName().Name} RanvierTrace metadata matches RANVIER_TRACE")
     for asm in [ typeof<Graph>.Assembly; typeof<Ranvier.Keyboard.KeyChord>.Assembly ] do
         equal expectedTraced (hasMeta "RanvierTrace" asm) ($"{asm.GetName().Name} RanvierTrace metadata matches RANVIER_TRACE"))
+
+test "library assemblies emit zero Printf and FSharp.Reflection metadata references" (fun () ->
+    let terminalAssemblies =
+        [ typeof<Frame>.Assembly
+          typeof<Ranvier.Terminal.Css.Style>.Assembly
+          typeof<Ranvier.Terminal.View.Node>.Assembly
+          typeof<Ranvier.Terminal.Components.Spinner.Style>.Assembly
+          typeof<TerminalOptions>.Assembly ]
+    for asm in terminalAssemblies do
+        let path = asm.Location
+        check (not (String.IsNullOrWhiteSpace path) && File.Exists path) ($"assembly path exists for {asm.GetName().Name}")
+        use stream = File.OpenRead path
+        use pe = new System.Reflection.PortableExecutable.PEReader(stream)
+        let md = System.Reflection.Metadata.PEReaderExtensions.GetMetadataReader pe
+        let hits = ResizeArray<string>()
+        for trHandle in md.TypeReferences do
+            let tr = md.GetTypeReference trHandle
+            let ns = md.GetString tr.Namespace
+            let nm = md.GetString tr.Name
+            if ns.Contains("FSharp.Reflection", StringComparison.Ordinal) || nm.Contains("Printf", StringComparison.Ordinal) then
+                hits.Add($"TypeRef:{ns}.{nm}")
+        for mrHandle in md.MemberReferences do
+            let mr = md.GetMemberReference mrHandle
+            let mName = md.GetString mr.Name
+            let parentName =
+                if mr.Parent.Kind = System.Reflection.Metadata.HandleKind.TypeReference then
+                    let ptr = md.GetTypeReference(System.Reflection.Metadata.TypeReferenceHandle.op_Explicit mr.Parent)
+                    md.GetString ptr.Namespace + "." + md.GetString ptr.Name
+                else
+                    ""
+            if
+                mName.Contains("Printf", StringComparison.Ordinal)
+                || mName.Contains("PrintFormat", StringComparison.Ordinal)
+                || parentName.Contains("Printf", StringComparison.Ordinal)
+                || parentName.Contains("FSharp.Reflection", StringComparison.Ordinal)
+            then
+                hits.Add($"MemberRef:{parentName}::{mName}")
+        if hits.Count > 0 then
+            let joined = String.Join(", ", hits)
+            failwith $"{asm.GetName().Name} contains forbidden reflection/printf metadata: {joined}")
 
 let allocationTest () =
     use graph = new Graph()

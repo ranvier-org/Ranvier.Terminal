@@ -71,7 +71,12 @@ module Templates =
         member _.Zero() : TemplateView<'s> array = [||]
         member _.Combine(left, right) = Array.append left right
         member _.Delay(build) = build ()
-        member _.For(items, build) = Seq.collect (fun item -> build item :> seq<_>) items |> Seq.toArray
+        member _.For(items: seq<'a>, build: 'a -> TemplateView<'s> array) =
+            let acc = ResizeArray<TemplateView<'s>>()
+            for item in items do
+                for view in build item do
+                    acc.Add view
+            acc.ToArray()
         member _.Run(children: TemplateView<'s> array) =
             TemplateView (fun state ->
                 let node, target = build (Array.map (fun child -> render child state) children)

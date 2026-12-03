@@ -9,7 +9,9 @@
     <PackageProjectUrl>https://ranvier-org.github.io/Ranvier.Terminal/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ranvier-org/Ranvier.Terminal</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>fsharp;terminal;tui;reactive;ranvier</PackageTags>
+    <PackageTags>fsharp;terminal;tui;reactive;ranvier;aot</PackageTags>
+    <OtherFlags>$(OtherFlags) --reflectionfree</OtherFlags>
+    <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
   <ItemGroup>
     <AssemblyMetadata Include="RanvierLibrary" Value="true" />

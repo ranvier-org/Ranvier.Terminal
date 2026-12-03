@@ -58,18 +58,18 @@ module Figlet =
         if direction <> 0 && direction <> 1 then malformed "invalid print direction"
         for _ = 1 to comments do read () |> ignore
         let glyphs = Dictionary<int, string array>()
-        let readGlyph code =
+        let readGlyph (code: int) =
             let rows =
                 Array.init height (fun _ ->
                     let line = read ()
                     if line.Length = 0 then malformed "missing glyph endmark"
                     line.TrimEnd(line[line.Length - 1]))
             if rows |> Array.exists (fun row -> row.Length <> rows[0].Length) then
-                malformed $"inconsistent row width in glyph {code}"
+                malformed ("inconsistent row width in glyph " + code.ToString(Globalization.CultureInfo.InvariantCulture))
             for row in rows do
                 for ch in row do
                     if not (singleCell ch) then
-                        malformed $"glyph {code} contains a non-cell character"
+                        malformed ("glyph " + code.ToString(Globalization.CultureInfo.InvariantCulture) + " contains a non-cell character")
             glyphs[code] <- rows
         for code = 32 to 126 do readGlyph code
         for code in [|196; 214; 220; 228; 246; 252; 223|] do
