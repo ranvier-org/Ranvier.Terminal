@@ -49,6 +49,6 @@ are handled by the sample. See [the transport guide](../../UTILITIES.md) for the
 `--verify` runs without a terminal and checks live rendering, a real redirected child, input, exit,
 resize, history, hot-reload branch replacement and disposal. `--smoke` runs a native host, exchanges
 hello with its child and cancels itself; launch it hidden through the verification script.
-`scripts/utilities-smoke.ps1` supplies that hidden launch and accepts the same `-ArtifactsPath`
-as `scripts/verify.ps1`.
+`./build.sh smoke utilities` supplies that hidden launch and accepts the same `--artifacts-path`
+as `./build.sh verify`.
 Never launch a visible test window. No complete terminal-emulator compatibility is claimed.

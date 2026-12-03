@@ -43,7 +43,7 @@ Run the following command from the Terminal root. Asset regeneration uses PowerS
 Node.js, and npm, and restores the project-local fickl tool.
 
 ```powershell
-pwsh -NoProfile -File scripts/docs.ps1 -RefreshAssets
+./build.sh docs --refresh-assets
 ```
 
 The script compiles the architecture and showcase bundles against published NuGet packages,

@@ -64,10 +64,10 @@ and [Microsoft argument parsing](https://learn.microsoft.com/en-us/cpp/c-languag
 Arguments follow the standard Windows runtime quoting convention; executables that implement
 their own nonstandard command-line parser may interpret arguments differently.
 
-Build the probe project, then run its `run.ps1` with a fresh `-Name`. The probe compiles the
+Build the probe project, then run its `./build.sh probe subprocess` with a fresh `--name`. The probe compiles the
 production `PosixPty.fs` and `Subprocess.fs` directly so unrelated in-progress view/core edits cannot change
 the transport test binary. The script launches a
-hidden process, preserving the report in `performance/`. `-Dll` or `-ArtifactsPath` accepts an isolated build.
+hidden process, preserving the report in `performance/`. `-Dll` or `--artifacts-path` accepts an isolated build.
 The executable self-launches child modes, so it does not depend on PowerShell or another shell
 for the transport tests. No visible test windows should be opened.
 
@@ -86,10 +86,10 @@ fixture explicitly terminated its own lingering descendant after that assertion.
 
 The POSIX probe additionally checks controlling-terminal/session identity, resize signals, signal
 exit status, repeated cancellation, descriptor counts, exact reaping and descendant-held slaves.
-`scripts/verify-posix.sh` builds isolated Linux artifacts, runs the regression/allocation suite,
+`./build.sh verify-posix` builds isolated Linux artifacts, runs the regression/allocation suite,
 transport probe, ignored-SIGCHLD guard and headless sample, then unfiltered solution tests.
 Run the script under a container init (`docker run --init`) when using Docker.
-`scripts/utilities-posix-smoke.sh` runs the actual host and PTY child in an allocated outer terminal.
+`./build.sh host utilities-posix` runs the actual host and PTY child in an allocated outer terminal.
 
 The standalone `--verify-pid-one` probe entry point checks rejection when intentionally run as
 the container entry point without init. `--verify-denied-signal` is an isolated root Linux container

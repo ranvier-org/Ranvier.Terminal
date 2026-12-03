@@ -37,7 +37,7 @@ The SDK target is .NET 10 (**from documentation:** `global.json` and `Directory.
 Install the host with `dotnet add package Ranvier.Terminal`. For the optional spinner, pulse and meter presets, add `Ranvier.Terminal.Components`. The source build restores Ranvier from NuGet.
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/verify.ps1
+./build.sh verify
 ```
 
 For a terminal you have opened yourself:
@@ -320,8 +320,8 @@ supported.
 
 ## Verification
 
-Run `scripts/verify.ps1` for build, regressions, allocation measurement and the headless live dashboard.
-On Windows, `scripts/native-smoke.ps1` launches hidden verification and dashboard sessions. It checks
+Run `./build.sh verify` for build, regressions, allocation measurement and the headless live dashboard.
+On Windows, `./build.sh smoke native` launches hidden verification and dashboard sessions. It checks
 actual console modes before/during/after, injects keyboard and mouse events, and measures actual output
 allocations. No visible test window is needed.
 

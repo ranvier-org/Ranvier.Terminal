@@ -19,67 +19,26 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Build
+      - name: Build and verify both cohorts and native probes
         working-directory: Ranvier.Terminal
-        run: dotnet build Ranvier.Terminal.slnx -c Release -m:1 -p:NuGetAudit=false -p:RanvierTrace=false
-      - name: Regression and allocation gates
-        env:
-          DOTNET_TieredCompilation: '0'
-        working-directory: Ranvier.Terminal
-        run: dotnet tests/Ranvier.Terminal.Tests/bin/Release/net10.0/Ranvier.Terminal.Tests.dll
-      - name: Live headless dashboard
-        working-directory: Ranvier.Terminal
-        run: dotnet examples/Dashboard/bin/Release/net10.0/Dashboard.dll --headless
-      - name: Native PTY viewport and hover
-        if: runner.os != 'Windows'
-        working-directory: Ranvier.Terminal
-        run: python3 tools/HostProbe/posix.py tools/HostProbe/bin/Release/net10.0/HostProbe.dll
-      - name: Subprocess terminal lifecycle
-        working-directory: Ranvier.Terminal
-        run: dotnet tools/SubprocessProbe/bin/Release/net10.0/SubprocessProbe.dll subprocess-verification.txt
-      - name: System monitor example
-        working-directory: Ranvier.Terminal
-        run: dotnet examples/SystemMonitor/bin/Release/net10.0/SystemMonitor.dll --verify
-      - name: Monitor input and slow-sampler regressions
-        working-directory: Ranvier.Terminal
-        run: dotnet tools/MonitorProbe/bin/Release/net10.0/MonitorProbe.dll
+        shell: bash
+        run: ./build.sh ci
       - name: Preserve subprocess evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: subprocess-${{ matrix.os }}
           path: Ranvier.Terminal/subprocess-verification.txt
-      - name: Verify Showcase and utility examples
-        working-directory: Ranvier.Terminal
-        run: |
-          dotnet examples/Showcase/bin/Release/net10.0/Showcase.dll --verify
-          dotnet examples/Utilities/bin/Release/net10.0/Utilities.dll --verify
       - name: NativeAOT reflection-free publish and execution gate
         if: runner.os == 'Windows' || matrix.os == 'macos-15-intel'
         working-directory: Ranvier.Terminal
-        shell: pwsh
-        run: |
-          dotnet publish tools/AotSmoke/AotSmoke.fsproj -c Release -p:PublishAot=true -p:NuGetAudit=false -o artifacts/aot-smoke
-          $exe = if ($IsWindows) { 'artifacts/aot-smoke/AotSmoke.exe' } else { 'artifacts/aot-smoke/AotSmoke' }
-          & $exe
-          if ($LASTEXITCODE -ne 0) { throw "AotSmoke exited with $LASTEXITCODE" }
-      - name: Build and verify traced cohort
-        env:
-          DOTNET_TieredCompilation: '0'
-        working-directory: Ranvier.Terminal
-        run: |
-          dotnet build Ranvier.Terminal.slnx -c Release -m:1 --artifacts-path artifacts/traced -p:NuGetAudit=false -p:RanvierTrace=true
-          dotnet artifacts/traced/bin/Ranvier.Terminal.Tests/release/Ranvier.Terminal.Tests.dll
-          dotnet artifacts/traced/bin/Dashboard/release/Dashboard.dll --headless
-          dotnet artifacts/traced/bin/SystemMonitor/release/SystemMonitor.dll --verify
-          dotnet artifacts/traced/bin/MonitorProbe/release/MonitorProbe.dll
-          dotnet artifacts/traced/bin/Showcase/release/Showcase.dll --verify
-          dotnet artifacts/traced/bin/Utilities/release/Utilities.dll --verify
+        shell: bash
+        run: ./build.sh aot-smoke
       - name: Pack libraries and run standalone consumer
         if: matrix.os == 'macos-15-intel'
         working-directory: Ranvier.Terminal
-        shell: pwsh
-        run: ./scripts/pack.ps1
+        shell: bash
+        run: ./build.sh pack
       - uses: actions/upload-artifact@v4
         if: matrix.os == 'macos-15-intel'
         with:
@@ -94,7 +53,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Build and validate documentation
-        run: dotnet run --project docs/docs.fsproj -c Release -- build --strict
+        run: ./build.sh docs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push'
         with:

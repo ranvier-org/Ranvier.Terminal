@@ -6,7 +6,7 @@ scrolling, pointer bounds, scrollbar jumps, keyboard/header interval controls, a
 sampler that must not overlap reads or prevent input-driven redraws. The wheel regression failed
 before the display-only OutputView path was added: the output-history handler consumed the event.
 
-For timing, build Release, then use `run.ps1 -Name <fresh-evidence-name> -ArtifactsPath <path>`.
+For timing, build Release, then use `./build.sh probe monitor --name <fresh-evidence-name> --artifacts-path <path>`.
 It opens a hidden native terminal and compares configured polling intervals in slow/default/
 aggressive/default/slow order. `-Tall` requests a taller native console; `-Headless` uses null output at a fixed tall viewport. Runs are
 sequential, with warmup, real live telemetry and injected process navigation. Do not run other

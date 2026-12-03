@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchmarkLibraryDir)' == ''">
+    <ProjectReference Include="../../src/Ranvier.Terminal.View/Ranvier.Terminal.View.fsproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BenchmarkLibraryDir)' != ''">
+    <Reference Include="Ranvier" HintPath="$(BenchmarkLibraryDir)/Ranvier.dll" />
+    <Reference Include="Ranvier.Terminal.Core" HintPath="$(BenchmarkLibraryDir)/Ranvier.Terminal.Core.dll" />
+    <Reference Include="Ranvier.Terminal.Css" HintPath="$(BenchmarkLibraryDir)/Ranvier.Terminal.Css.dll" />
+    <Reference Include="Ranvier.Terminal.View" HintPath="$(BenchmarkLibraryDir)/Ranvier.Terminal.View.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FigletStages.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+</Project>

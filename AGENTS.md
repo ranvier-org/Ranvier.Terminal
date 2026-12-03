@@ -9,8 +9,8 @@ Keep setup, text preparation, reactive callbacks, input and resize outside the a
 Changes to layout, painting or output must pass the executable allocation gate on changing frames.
 Never remove a failed allocation run from the evidence or repeatedly retry until it passes.
 
-Validate through scripts/verify.ps1. On Windows, native input/output or session changes also require
-scripts/native-smoke.ps1. Native test processes must remain hidden. Do not launch a visible demo
+Validate through ./build.sh verify. On Windows, native input/output or session changes also require
+./build.sh smoke native. Native test processes must remain hidden. Do not launch a visible demo
 unless the user asks. Do not describe Linux or macOS native execution as verified without running it.
 
 Commit the front framebuffer only after successful output. Preserve wide-cell pairing, sanitize
@@ -19,3 +19,10 @@ Keep mutable tree operations on the owning Ranvier graph thread and dispose owne
 
 Do not replace Ranvier ownership, effects or bindings with a parallel reactive implementation.
 Do not publish packages or create remote repositories merely to complete local verification.
+
+## Native build runner
+
+Use `./build.sh` from the repository root or `build.cmd` from Windows cmd.
+The launcher publishes the Build project on demand and reuses its executable in
+`.artifacts/build/`. Run `./build.sh --schema` to list commands and options,
+`./build.sh ci --explain` to inspect the verification stages, and `./build.sh ci` to run them.

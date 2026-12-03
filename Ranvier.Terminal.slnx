@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Build/Build.fsproj" />
   <Project Path="src/Ranvier.Terminal.Core/Ranvier.Terminal.Core.fsproj" />
   <Project Path="src/Ranvier.Terminal.Css/Ranvier.Terminal.Css.fsproj" />
   <Project Path="src/Ranvier.Terminal.View/Ranvier.Terminal.View.fsproj" />
@@ -14,6 +15,7 @@
   <Project Path="tools/HostParserProbe/HostParserProbe.fsproj" />
   <Project Path="tools/SubprocessProbe/SubprocessProbe.fsproj" />
   <Project Path="tools/MonitorProbe/MonitorProbe.fsproj" />
+  <Project Path="tools/FigletStages/FigletStages.fsproj" />
   <Project Path="tools/WidgetBench/WidgetBench.fsproj" />
   <Project Path="tools/PreparedBench/PreparedBench.fsproj" />
   <Project Path="tools/AotSmoke/AotSmoke.fsproj" />

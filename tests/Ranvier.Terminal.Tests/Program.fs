@@ -962,6 +962,14 @@ let reactiveAllocationTest () =
 let main args =
     if args.Length = 2 && args[0] = "--native" then
         NativeTests.run args[1]
+    elif args = [| "--prepared" |] then
+        PreparedChecks.run ()
+        PreparedChecks.runLayout ()
+        printfn "PASS owned prepared renderer checks"
+        0
+    elif args = [| "--slow-writer" |] then
+        SlowWriter.run ()
+        0
     else
         let mutable failures = 0
 
