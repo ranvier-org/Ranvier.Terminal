@@ -2,7 +2,7 @@
 
 Set the shared version in `Directory.Build.props`. The release includes the host,
 Core, Css, View and Components packages alongside their `.Traced` twins. For a local rehearsal, use macOS with Xcode command line tools and run
-`pwsh -File scripts/pack.ps1`. It packs the libraries and runs a standalone F#
+`./build.sh pack`. It packs the libraries and runs a standalone F#
 consumer against the local feed with a fresh package cache.
 
 Push the reviewed release commit to `main` and wait for **Verify** to finish.

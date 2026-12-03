@@ -18,7 +18,7 @@ so bounded input queues, output decoding, viewport resizing and subprocess clean
 implementation. The stream is always live; the child starts explicitly through its Start control.
 The registry exposes the new pages through F9 and F10 or their sidebar buttons.
 
-Double-click `Showcase.cmd` in the repository, or run `scripts/launch-showcase.ps1` from a terminal you opened yourself. Both run under `dotnet watch` by default. Launching from an agent-owned command session can tie the app lifetime to that session: its termination can close the window without a managed exception. The Explorer launcher avoids that ownership.
+Double-click `Showcase.cmd` in the repository, or run `./build.sh host showcase` from a terminal you opened yourself. Both run under `dotnet watch` by default. Launching from an agent-owned command session can tie the app lifetime to that session: its termination can close the window without a managed exception. The Explorer launcher avoids that ownership.
 The metadata-update handler remounts the registered view after supported hot reloads while retaining
 the model. Type changes may restart the process. Use `-NoWatch` for the Release executable.
 
@@ -53,5 +53,5 @@ whole application loop.
 `--verify` renders every registered page at different viewport sizes and checks interactive actions,
 stream history, and a real redirected child's input, stop, page-leave cleanup and remount without
 opening a window. `--capture=<directory>` with verification writes framebuffer text snapshots.
-`--smoke` visits the pages and exchanges input and size reports with a real child terminal in a short native session; `scripts/showcase-smoke.ps1` runs that session
+`--smoke` visits the pages and exchanges input and size reports with a real child terminal in a short native session; `./build.sh smoke showcase` runs that session
 hidden on Windows. `--report=<path>` records successful first-frame presentation or an exception.

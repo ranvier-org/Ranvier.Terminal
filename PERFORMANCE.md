@@ -27,7 +27,7 @@ remain responsible for state and lifetime.
 
 ## Measurement method
 
-`tools/PerfBench` is part of the solution. Run `scripts/measure-performance.ps1 -Name comparison`
+`tools/PerfBench` is part of the solution. Run `./build.sh perf measure --name comparison`
 to build Release and run full and reactive modes sequentially. **From documentation: the benchmark
 source** uses a timed warmup, seven timed batches and reports the median and maximum batch-average
 microseconds per iteration. These are not per-frame latency percentiles. It also records allocations,

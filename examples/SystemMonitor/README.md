@@ -56,7 +56,7 @@ physical memory uses [GlobalMemoryStatusEx](https://learn.microsoft.com/en-us/wi
 
 `--verify` checks responsive rendering, animation, filtering, selection,
 sorting, pause, reload and real telemetry without a window. `--capture=<absolute-directory>`
-exports the demo frame cells as JSON; `scripts/render-monitor-capture.ps1` renders those cells
+exports the demo frame cells as JSON; `./build.sh captures render` renders those cells
 to a PNG on Windows. These are framebuffer previews, not native-window screenshots.
 `--smoke` runs the real terminal host briefly and exits; the smoke script launches it hidden.
 

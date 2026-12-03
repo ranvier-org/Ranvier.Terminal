@@ -13,8 +13,12 @@
     <Compile Include="Packages.fs" />
     <Compile Include="Probes.fs" />
     <Compile Include="NativeChecks.fs" />
+    <Compile Include="Development.fs" />
     <Compile Include="Performance.fs" />
+    <Compile Include="Captures.fs" />
+    <Compile Include="Release.fs" />
     <Compile Include="Program.fs" />
+    <PackageReference Update="FSharp.Core" Version="$(FSCorePackageVersion)" />
     <PackageReference Include="Ranvier.Build" Version="0.2.2" />
     <PackageReference Include="Ranvier.Build.Recipes" Version="0.2.2" />
     <PackageReference Include="Ranvier.Build.Tui" Version="0.2.2" />
