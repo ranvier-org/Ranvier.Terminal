@@ -5,7 +5,7 @@ description: Run the native gallery and build a reactive counter from a source c
 
 ## Run the gallery
 
-Clone `ranvier-org/Ranvier.Terminal`. Use the .NET 10 SDK specified in `Ranvier.Terminal/global.json`. From the Terminal repository root, run this command in an interactive terminal.
+Clone `ranvier-org/Ranvier.Terminal.NET`. Use the .NET 10 SDK specified in `Ranvier.Terminal/global.json`. From the Terminal repository root, run this command in an interactive terminal.
 
 ```sh
 dotnet run --project examples/Showcase/Showcase.fsproj

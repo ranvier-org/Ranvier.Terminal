@@ -13,7 +13,7 @@ to GitHub Pages after its own strict link and site build passes.
 Run **Publish NuGet** on `main` and supply the successful Verify run ID. The
 workflow checks the source commit, branch, workflow and outcome before using the
 artifact. It authenticates to NuGet through the trusted publisher policy for
-`ranvier-org/Ranvier.Terminal`, workflow `publish.yml`, without an environment.
+`ranvier-org/Ranvier.Terminal.NET`, workflow `publish.yml`, without an environment.
 Set the repository variable `NUGET_USER` if the policy owner's NuGet username
 differs from the workflow default.
 

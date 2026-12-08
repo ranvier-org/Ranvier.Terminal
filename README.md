@@ -4,7 +4,7 @@ A native F# terminal UI library built on Ranvier. The UI is a retained tree of m
 Ranvier signals and effects update its text and styles. Layout paints into a reusable cell
 framebuffer, and the output encoder writes only changed cells at absolute cursor positions.
 
-The [documentation site](https://ranvier-org.github.io/Ranvier.Terminal/) includes a runnable first view, component
+The [documentation site](https://ranvier-org.github.io/Ranvier.Terminal.NET/) includes a runnable first view, component
 previews, subprocess and input guides, and an interactive rendering diagram.
 
 The public abstractions use records, discriminated unions and functions. There are no handwritten
