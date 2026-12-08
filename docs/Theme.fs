@@ -57,7 +57,7 @@ let layout (context: PageContext<FrontMatter>) =
         footer (footer.className "site-foot") {
             div (div.className "foot-inner") {
                 a (href home) { "Ranvier.Terminal" }
-                a (href "https://ranvier-org.github.io/Ranvier/") { "Ranvier documentation ↗" }
+                a (href "https://ranvier-org.github.io/Ranvier.NET/") { "Ranvier documentation ↗" }
             }
         }
     let title = if isHome then context.Site.Title else context.FrontMatter.Title + " · " + context.Site.Title
